@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="form-card">
+    <h2>Edit Teacher </h2>
+    <form method="POST">
+        <label>Name  :</label>
+        <input type="text" name="name" value="{{ teacher.name }}" required>
+
+        <label>Subject  :</label>
+        <input type="text" name="subject" value="{{ teacher.subject }}" required>
+
+        <label>Phone  :</label>
+        <input type="text" name="phone" value="{{ teacher.phone }}" required>
+
+        <label>Classes Taught  :</label>
+        <input type="text" name="classes_taught" value="{{ teacher.classes_taught }}" required>
+
+        <label>Qualification  :</label>
+        <input type="text" name="qualification" value="{{ teacher.qualification }}" required>
+
+        <button type="submit">Update Teacher </button>
+    </form>
+</div>
+{% endblock %}

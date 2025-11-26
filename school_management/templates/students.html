@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Students</h2>
+
+{% if session['role'] in ['admin', 'teacher'] %}
+   <a href="{{ url_for('add_student') }}" class="btn">➕ Add Student</a>
+   <br><br>
+{% endif %}
+
+{% for grade in ["8", "9", "10"] %}
+    <h3>{{ grade }}th Grade</h3>
+
+    <table border="1" cellpadding="5">
+        <tr>
+            <th>Name</th>
+            <th>Parent Contact</th>
+            <th>Maths</th>
+            <th>Science</th>
+            <th>Kannada</th>
+            <th>English</th>
+            <th>Hindi</th>
+            <th>Social Science</th>
+            <th>Attendance</th>
+            <th>Edit</th>
+            <th>Remove</th>
+        </tr>
+
+        {% for student in students if student.grade == grade %}
+        <tr>
+            <td>{{ student.name }}</td>
+            <td>{{ student.parent_contact }}</td>
+            <td>{{ student.maths }}</td>
+            <td>{{ student.science }}</td>
+            <td>{{ student.kannada }}</td>
+            <td>{{ student.english }}</td>
+            <td>{{ student.hindi }}</td>
+            <td>{{ student.social_science }}</td>
+            <td>{{ student.attendance }}</td>
+
+            {% if session['role'] in ['admin', 'teacher'] %}
+                <td>
+                    <a href="{{ url_for('edit_student', student_id=student.id) }}" class="btn">Edit</a>
+                </td>
+                <td>
+                    <form action="{{ url_for('delete_student', student_id=student.id) }}" method="POST" onsubmit="return confirm('Are you sure?')">
+                        <button type="submit" class="btn danger">Remove</button>
+                    </form>
+                </td>
+            {% else %}
+                <td></td>
+                <td></td>
+            {% endif %}
+        </tr>
+        {% endfor %}
+    </table>
+    <br>
+{% endfor %}
+
+{% endblock %}

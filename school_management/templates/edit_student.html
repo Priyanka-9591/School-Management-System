@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="form-card">
+    <h2>Edit Student</h2>
+    <form method="POST">
+        <label>Name  :</label>
+        <input type="text" name="name" value="{{ student.name }}" required>
+
+        <label>Grade  :</label>
+        <input type="text" name="grade" value="{{ student.grade }}" required>
+
+        <label>Parent Contact  :</label>
+        <input type="text" name="parent_contact" value="{{ student.parent_contact }}" required>
+
+        <label>Maths  :</label>
+        <input type="number" step="any" name="maths" value="{{ student.maths }}" required>
+
+        <label>Science :</label>
+        <input type="number" step="any" name="science" value="{{ student.science }}" required>
+
+        <label>Kannada  :</label>
+        <input type="number" step="any" name="kannada" value="{{ student.kannada }}" required>
+
+        <label>English :</label>
+        <input type="number" step="any" name="english" value="{{ student.english }}" required>
+
+        <label>Hindi :</label>
+        <input type="number" step="any" name="hindi" value="{{ student.hindi }}" required>
+
+        <label>Social Science  :</label>
+        <input type="number" step="any" name="social_science" value="{{ student.social_science }}" required>
+
+        <label>Attendance (%) | ಹಾಜರಿ (%):</label>
+        <input type="number" step="any" name="attendance" value="{{ student.attendance }}" required>
+
+        <button type="submit">Update Student </button>
+    </form>
+</div>
+{% endblock %}

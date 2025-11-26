@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="form-card">
+    <h2>➕ Add Student </h2>
+    <form method="POST">
+        <label>Name  :</label>
+        <input type="text" name="name" placeholder="Enter student name " required>
+
+        <label>Grade  :</label>
+        <input type="text" name="grade" placeholder="Enter grade (e.g. 10th) " required>
+
+        <label>Parent Contact  :</label>
+        <input type="text" name="parent_contact" placeholder="Enter parent phone " required>
+
+        <label>Maths  :</label>
+        <input type="number" step="any" name="maths" placeholder="Enter marks for Maths " required>
+
+        <label>Science :</label>
+        <input type="number" step="any" name="science" placeholder="Enter marks for Science " required>
+
+        <label>Kannada  :</label>
+        <input type="number" step="any" name="kannada" placeholder="Enter marks for Kannada " required>
+
+        <label>English :</label>
+        <input type="number" step="any" name="english" placeholder="Enter marks for English " required>
+
+        <label>Hindi :</label>
+        <input type="number" step="any" name="hindi" placeholder="Enter marks for Hindi " required>
+
+        <label>Social Science  :</label>
+        <input type="number" step="any" name="social_science" placeholder="Enter marks for Social Science " required>
+
+        <label>Attendance (%) :</label>
+        <input type="number" step="any" name="attendance" placeholder="Enter attendance % " required>
+
+        <button type="submit">Add Student </button>
+    </form>
+</div>
+{% endblock %}

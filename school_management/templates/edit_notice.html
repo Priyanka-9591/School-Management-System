@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="form-card">
+    <h2>✏️ Edit Notice</h2>
+    <form method="POST">
+        <label>Title  :</label>
+        <input type="text" name="title" value="{{ notice.title }}" required>
+
+        <label>Description :</label>
+        <textarea name="description" required>{{ notice.description }}</textarea>
+
+        <label>Level :</label>
+        <select name="level">
+            <option value="normal" {% if notice.level == 'normal' %}selected{% endif %}>Normal </option>
+            <option value="important" {% if notice.level == 'important' %}selected{% endif %}>Important </option>
+            <option value="urgent" {% if notice.level == 'urgent' %}selected{% endif %}>Urgent </option>
+        </select>
+
+        <button type="submit">Update Notice </button>
+    </form>
+</div>
+{% endblock %}

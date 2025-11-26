@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>School Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav>
+        {% if session.get('user_id') %}
+            <a href="{{ url_for('dashboard') }}">Dashboard </a> |
+            <a href="{{ url_for('students') }}">Students </a> |
+            <a href="{{ url_for('teachers') }}">Teachers </a> |
+            <a href="{{ url_for('notices') }}">Notices </a> |
+            <a href="{{ url_for('logout') }}">Logout </a>
+        {% else %}
+            <a href="{{ url_for('login') }}">Login </a>
+        {% endif %}
+    </nav>
+    <hr>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <ul>
+          {% for category, msg in messages %}
+            <li class="{{ category }}">{{ msg }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+</body>
+</html>

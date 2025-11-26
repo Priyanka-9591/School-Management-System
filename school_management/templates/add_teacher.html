@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="form-card">
+    <h2>👩‍🏫 Add Teacher </h2>
+    <form method="POST">
+        <label>Name  :</label>
+        <input type="text" name="name" placeholder="Enter teacher name " required>
+
+        <label>Subject  :</label>
+        <input type="text" name="subject" placeholder="Enter subject (e.g. Science) " required>
+
+        <label>Phone  :</label>
+        <input type="text" name="phone" placeholder="Enter phone number " required>
+
+        <label>Classes Taught  :</label>
+        <input type="text" name="classes_taught" placeholder="Enter classes (e.g. 8, 9, 10) " required>
+
+        <label>Qualification  :</label>
+        <input type="text" name="qualification" placeholder="Enter qualification " required>
+
+        <button type="submit">Add Teacher </button>
+    </form>
+</div>
+{% endblock %}

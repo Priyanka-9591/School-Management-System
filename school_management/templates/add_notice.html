@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="form-card">
+    <h2>📢 Add Notice </h2>
+    <form method="POST">
+        <label>Title :</label>
+        <input type="text" name="title" placeholder="Enter notice title " required>
+
+        <label>Description  :</label>
+        <textarea name="description" placeholder="Enter notice details " required></textarea>
+
+        <label>Level | ಮಟ್ಟ:</label>
+        <select name="level">
+            <option value="normal">Normal </option>
+            <option value="important">Important </option>
+            <option value="urgent">Urgent </option>
+        </select>
+
+        <button type="submit">Add Notice </button>
+    </form>
+</div>
+{% endblock %}

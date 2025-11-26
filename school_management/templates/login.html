@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>School Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="login-container">
+    <div class="login-box">
+        <h2>Login </h2>
+        <form method="POST">
+            <label>Username  :</label>
+            <input type="text" name="username" value="{{ request.form.username }}" placeholder="Enter username " required>
+            <label>Password  :</label>
+            <input type="password" name="password" placeholder="Enter password " required>
+            <label>User Role :</label>
+            <select name="role" required>
+                <option value="" disabled selected>Select role </option>
+                <option value="admin">Admin (Developer) </option>
+                <option value="principal">Principal </option>
+                <option value="teacher">Teacher </option>
+                <option value="parent">Parent </option>
+            </select>
+            <button type="submit" class="btn">Login </button>
+        </form>
+    </div>
+</div>
+</body>
+</html>
